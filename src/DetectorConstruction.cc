@@ -179,7 +179,7 @@ G4VPhysicalVolume *DetectorConstruction::Construct()
 
     else if (fDetectorVersion == 1)
         {
-            G4cout << "Detector version 1 (OREO)" << G4endl;
+            G4cout << "Detector version 1 (OREO up)" << G4endl;
             //fCrystalMaterial = Tungsten;
             //fCrystalMaterial = PWO;
             //fLattice = "<111>";
@@ -251,10 +251,105 @@ G4VPhysicalVolume *DetectorConstruction::Construct()
                         }
                 }
         }
+    else if(fDetectorVersion == 2){
+        //this is the real OREO
+        if (fAngleX != 0 || fAngleY != 0)
+            {
+                tollfCrystalZ = 0.15 * mm;
+            }
+        fCrystalZ = -fCrystalSize.z() * 0.5 - tollfCrystalZ;
+        fCrystalZdown = fCrystalSizeDown.z() * 0.5;
+
+        nCrystalsX = 3;
+        nCrystalsY = 3;
+
+        G4double crystalPitchX = fCrystalSize.x() + fCrystalGap;
+        G4double crystalPitchY = fCrystalSize.y() + fCrystalGap;
+
+        G4Box *crystalSolid = new G4Box("Crystal",
+                                        fCrystalSize.x() * 0.5,
+                                        fCrystalSize.y() * 0.5,
+                                        fCrystalSize.z() * 0.5);
+
+        G4Box *crystalSolidDown = new G4Box("CrystalDown",
+                                            fCrystalSizeDown.x() * 0.5,
+                                            fCrystalSizeDown.y() * 0.5,
+                                            fCrystalSizeDown.z() * 0.5);
+        
+        
+        std::stringstream crystalID;
+        G4String crystalName = "Crystal";
+        G4int copyNo = 0;
+        for (G4int ix = 0; ix < nCrystalsX; ix++)
+            {
+                for (G4int iy = 0; iy < nCrystalsY; iy++)
+                    {
+                        crystalID << copyNo;
+                        //crystalName = "Crystal_" + crystalID.str();
+            
+                        fCrystalLogic[copyNo] = new G4LogicalVolume(crystalSolid, 
+                                                                    fCrystalMaterial, 
+                                                                    crystalName);
+                        
+                        fCrystalLogic[copyNo+9] = new G4LogicalVolume(crystalSolidDown, 
+                                                                    fCrystalMaterial, 
+                                                                    crystalName);
+                
+                        fCrystalLogic[copyNo]->SetVisAttributes(CrystalVisAttribute);
+                        fCrystalLogic[copyNo+9]->SetVisAttributes(CrystalVisAttribute);
+
+                        fCrystalRegion->AddRootLogicalVolume(fCrystalLogic[copyNo]);
+                        //only the matrix up can be oriented not the downone so only from 0 to 8
+                        fScoringVolume.push_back(fCrystalLogic[copyNo]);                
+                        fScoringVolume.push_back(fCrystalLogic[copyNo+9]);                
+
+                        //G4double x = (ix - 1) * crystalPitchX; // -1,0,1 -> centrato
+                        //G4double y = (iy - 1) * crystalPitchY;
+                        G4double dx = 0;
+                        G4double dy = 0;
+                        if (nCrystalsX % 2 == 0) {dx = 0.5;}
+                        if (nCrystalsY % 2 == 0) {dy = 0.5;}                  
+                        G4double x = (ix-floor(nCrystalsX*0.5)+dx) * crystalPitchX;
+                        G4double y = (iy-floor(nCrystalsY*0.5)+dy) * crystalPitchY;
+                
+                        G4ThreeVector posCrystal(x, y, fCrystalZ);
+                        G4ThreeVector posCrystalDown(x, y, fCrystalZdown);
+
+                        // rotazione: se tutti orientati allo stesso modo rispetto al fascio,
+                        // basta clonare la stessa matrice per ognuno (è relativa al frame locale)
+                        G4RotationMatrix *rot = new G4RotationMatrix;
+                        rot->rotateY(-fAngleX);
+                        rot->rotateX(-fAngleY);
+
+                        new G4PVPlacement(rot,
+                                          posCrystal,
+                                          fCrystalLogic[copyNo],
+                                          crystalName,
+                                          logicWorld,
+                                          false,
+                                          copyNo,
+                                          checkOverlaps);
+
+                        //placing down
+                        new G4PVPlacement(rot,
+                                          posCrystalDown,
+                                          fCrystalLogic[copyNo+9],
+                                          crystalName,
+                                          logicWorld,
+                                          false,
+                                          copyNo+9,
+                                          checkOverlaps);
+                        
+                        copyNo++;
+                        crystalID.str("");
+                    }
+            }
+        
+    }
     else
         {
             G4ExceptionDescription msg;
-            msg << "fDetectorVersion = " << fDetectorVersion << " invalid (expected 0 or 1)";
+            msg << "fDetectorVersion = " << fDetectorVersion << " invalid (expected 0 or 1 or 2)";
             G4Exception("DetectorConstruction::Construct", "InvalidDetectorVersion",
                         FatalException, msg);
         }

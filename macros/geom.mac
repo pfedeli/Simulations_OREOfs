@@ -5,7 +5,7 @@
 #/random/setSeeds 19577793 424238335        #uncomment this to have reproducibility
 
 #geometry
-/crystal/setDetectorVersion 1               #0 for single crystal, 1 is oreo
+/crystal/setDetectorVersion 2               #0 for single crystal, 1 is oreo
 /crystal/nCrystalsX 5                       #max 7
 /crystal/nCrystalsY 6                      
 /crystal/setCrystalMaterial W               #W, PWO

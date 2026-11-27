@@ -102,10 +102,12 @@ private:
     G4Material* fCrystalMaterial{nullptr};
     G4String fCrystalMaterialStr = "";
     G4ThreeVector fCrystalSize = G4ThreeVector(25.*mm, 25.*mm, 45.*mm);
+    G4ThreeVector fCrystalSizeDown = G4ThreeVector(25.*mm, 25.*mm, 100.*mm);
     G4String fLattice = "<111>";
     G4double fAngleX = 0.e-6; //rad
     G4double fAngleY = 0.e-6; //rad
     G4double fCrystalZ = 0.;
+    G4double fCrystalZdown = 10.*cm;
     G4bool fActivateRadiationModel = true;
     G4bool fActivateOCeffects = true;
     G4String fPotentialPath = "potentialPath/";

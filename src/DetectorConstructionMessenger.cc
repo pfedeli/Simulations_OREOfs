@@ -99,7 +99,7 @@ DetectorConstructionMessenger::DetectorConstructionMessenger(DetectorConstructio
     fDetectorVersion->SetGuidance("set Detector version: 0: single crystal, 1: OREO.");
     fDetectorVersion->SetParameterName("DetectorVersion",true);
     //fDetectorVersion->SetDefaultValue(0);
-    fDetectorVersion->SetRange("DetectorVersion>=0 && DetectorVersion<=1");
+    fDetectorVersion->SetRange("DetectorVersion>=0 && DetectorVersion<=2");
     
     fGapCmd = new G4UIcmdWithADoubleAndUnit("/crystal/setGap",this);
     fGapCmd->SetGuidance("Set Gap");
