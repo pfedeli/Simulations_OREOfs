@@ -155,7 +155,9 @@ void PhysicsList::ConstructProcess()
             auto* cpp = new G4CoherentPairProductionPhysics();
             cpp->SetNameG4Region("Crystal");
             cpp->ConstructProcess();
+            cpp->SetLowEnergyLimit(fCPPLowEnergyLimit);
             cpp->SetHighAngleLimit(fCPPHighAngleLimit);
+            G4cout << "CPP LowEnergyLimit: " << fCPPLowEnergyLimit/GeV << " GeV" << G4endl;
             G4cout << "CPP HighAngleLimit: " << fCPPHighAngleLimit/mrad << " mrad" << G4endl;
             G4cout << "G4CoherentPairProduction attached to gamma in region Crystal" << G4endl;
         } else {
@@ -266,6 +268,9 @@ void PhysicsList::DefineCommands()
 
     fMessenger->DeclarePropertyWithUnit("setCPPHighAngleLimit", "mrad", fCPPHighAngleLimit,
                                         "Angular cut of coherent pair production (default 50 mrad).");
+
+    fMessenger->DeclarePropertyWithUnit("setCPPLowEnergyLimit", "GeV", fCPPLowEnergyLimit,
+                                        "Energy cut of coherent pair production (default 1 GeV).");
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

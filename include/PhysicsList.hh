@@ -80,6 +80,7 @@ private:
     G4bool fOCprocessesWithModCS = false;
     G4bool fCoherentPairProduction = false;
     G4double fCPPHighAngleLimit = 50 * mrad;
+    G4double fCPPLowEnergyLimit = 1 * GeV;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
