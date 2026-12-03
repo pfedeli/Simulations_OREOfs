@@ -22,6 +22,7 @@
 
 #physics and run options
 
+/phys/setCPPHighAngleLimit 5 mrad
 #/phys/setCoherentPairProduction
 /phys/setOCprocessesWithFSmodel  
 #/phys/setMatAxis4SFCorections 2

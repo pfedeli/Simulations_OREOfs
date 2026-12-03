@@ -35,6 +35,7 @@
 
 #include "G4VUserPhysicsList.hh"
 #include "G4VModularPhysicsList.hh"
+#include "G4SystemOfUnits.hh"
 
 class G4VPhysicsConstructor;
 class G4GenericMessenger;
@@ -78,6 +79,7 @@ private:
     G4bool fOCprocessesWithFSmodel = false;
     G4bool fOCprocessesWithModCS = false;
     G4bool fCoherentPairProduction = false;
+    G4double fCPPHighAngleLimit = 50 * mrad;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

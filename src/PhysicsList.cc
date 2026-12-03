@@ -155,6 +155,8 @@ void PhysicsList::ConstructProcess()
             auto* cpp = new G4CoherentPairProductionPhysics();
             cpp->SetNameG4Region("Crystal");
             cpp->ConstructProcess();
+            cpp->SetHighAngleLimit(fCPPHighAngleLimit);
+            G4cout << "CPP HighAngleLimit: " << fCPPHighAngleLimit/mrad << " mrad" << G4endl;
             G4cout << "G4CoherentPairProduction attached to gamma in region Crystal" << G4endl;
         } else {
             G4Exception("PhysicsList::ConstructProcess()", "OREO_CPP01", JustWarning,
@@ -261,6 +263,9 @@ void PhysicsList::DefineCommands()
     fMessenger->DeclareMethod("setCoherentPairProduction",
                               &PhysicsList::ActivateCoherentPairProduction,
                               "Activate Coherent pair production. It require FasSimModel.");
+
+    fMessenger->DeclarePropertyWithUnit("setCPPHighAngleLimit", "mrad", fCPPHighAngleLimit,
+                                        "Angular cut of coherent pair production (default 50 mrad).");
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
