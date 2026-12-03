@@ -426,7 +426,7 @@ void DetectorConstruction::ConstructSDandField()
                     G4cout << "fPotentialPath: " << fPotentialPath << G4endl;
                 }
 
-            
+            //G4double fParticleLEth = 10 * GeV;
             ChannelingModel->SetLowKineticEnergyLimit(fParticleLEth, "e-");
             ChannelingModel->SetLowKineticEnergyLimit(fParticleLEth, "e+");
             ChannelingModel->SetLindhardAngleNumberHighLimit(fLindhardAngles, "e-");
