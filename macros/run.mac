@@ -17,20 +17,20 @@
 #/crystal/setVirtualDetectorSize 40 40 0.001 cm
 
 
-/crystal/setFSLowEnergyLimit 20 GeV
+/crystal/setFSLowEnergyLimit 10 GeV
 /crystal/setFSLindhardAngles 1.2
-/crystal/setFSHighAngleLimit 6 mrad
+/crystal/setFSHighAngleLimit 30 mrad
 
 #physics and run options
 
-/phys/setCPPHighAngleLimit 6 mrad
-/phys/setCPPLowEnergyLimit 20 GeV
+#/phys/setCPPHighAngleLimit 30 mrad
+#/phys/setCPPLowEnergyLimit 1 GeV
 /phys/setCoherentPairProduction
 /phys/setOCprocessesWithFSmodel  
 
 #/phys/setMatAxis4SFCorections 0
 #/phys/setOCprocessesWithModCS   
-/run/setfilenamesave /data/pfedeli/OREOfs_data/caloreov2/c20gevAnglescan/OREOfs_v2_9mrad_c6mrad_6.root
+/run/setfilenamesave /data/pfedeli/OREOfs_data/caloreov2/sim2025/fs120gev_ax_c10gev_30mrad_ftfp_bert_12.root
 
 /run/initialize
 
@@ -47,8 +47,8 @@
 /gps/pos/sigma_y 1.0 mm
 #angular distribution
 /gps/ang/type beam2d
-/gps/ang/rot1 1 0 -0.002329
-/gps/ang/rot2 0 -1 0.008690
+/gps/ang/rot1 1 0 0
+/gps/ang/rot2 0 -1 0
 /gps/ang/sigma_x 100.E-6 rad
 /gps/ang/sigma_y 100.E-6 rad
 #energy distribution
@@ -64,8 +64,8 @@
 #/score/list
 
 #statistics
-/run/printProgress 10
-/run/beamOn 400
+/run/printProgress 1
+/run/beamOn 200
 
 #write boxMesh scorer reults to file
 #/score/dumpQuantityToFile boxMesh1 Edep output/Edep_axial_50GeV.txt

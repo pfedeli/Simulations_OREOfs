@@ -112,9 +112,9 @@ PhysicsList::PhysicsList(G4int verb)
 
     //Set defualt physics
     fDefaultPhysicsList = new FTFP_BERT(verboseLevel);
-    fDefaultPhysicsList->ReplacePhysics(new G4EmLivermorePhysics());
+    //fDefaultPhysicsList->ReplacePhysics(new G4EmLivermorePhysics());
     G4cout << "FTFP_BERT activated in all volumes" << G4endl; 
-    G4cout << "replace EM physics with G4EmLivermorePhysics" << G4endl;
+    //G4cout << "replace EM physics with G4EmLivermorePhysics" << G4endl;
 
     //set OC Physics with FS model
     //ActivateOCprocessesWithFSmodel();
