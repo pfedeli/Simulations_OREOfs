@@ -154,9 +154,12 @@ void PhysicsList::ConstructProcess()
         if (region != nullptr && region->GetFastSimulationManager() != nullptr) {
             auto* cpp = new G4CoherentPairProductionPhysics();
             cpp->SetNameG4Region("Crystal");
-            cpp->ConstructProcess();
             cpp->SetLowEnergyLimit(fCPPLowEnergyLimit);
             cpp->SetHighAngleLimit(fCPPHighAngleLimit);
+            if(fIncoherentScattering){
+                cpp->ActivateIncoherentScattering();
+            }
+            cpp->ConstructProcess();
             G4cout << "CPP LowEnergyLimit: " << fCPPLowEnergyLimit/GeV << " GeV" << G4endl;
             G4cout << "CPP HighAngleLimit: " << fCPPHighAngleLimit/mrad << " mrad" << G4endl;
             G4cout << "G4CoherentPairProduction attached to gamma in region Crystal" << G4endl;
@@ -238,7 +241,15 @@ void PhysicsList::ActivateOCprocessesWithFSmodel()
     G4cout << "PhysicsList::ActivateOCprocessesWithFSmodel()" << G4endl;
     fOCprocessesWithFSmodel = true;
 
-}  
+}
+
+void PhysicsList::ActivateCPPIncoherentScattering()
+{
+    //the process is built in ConstructProcess(), only if the ChannelingModel exists
+    fIncoherentScattering = true;
+    G4cout << "Activated Incoherent Scattering for COherent Pair Production, remember to switch off standard CPP" << G4endl;
+}
+
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -254,7 +265,7 @@ void PhysicsList::DefineCommands()
                               &PhysicsList::ActivateOCprocessesWithModCS,
                               "Set physics of Oriented Crystals (OC) through modified CS.");                               
 
-    fMessenger->DeclareMethodWithUnit("setMatAxis4SFCorections","rad",
+    fMessenger->DeclareMethod("setMatAxis4SFCorections",
                                       &PhysicsList::SetMatAxis4SFCorrections,
                                       "Set index of material/axis for SF corrections.");
     
@@ -271,6 +282,10 @@ void PhysicsList::DefineCommands()
 
     fMessenger->DeclarePropertyWithUnit("setCPPLowEnergyLimit", "GeV", fCPPLowEnergyLimit,
                                         "Energy cut of coherent pair production (default 1 GeV).");
+
+    fMessenger->DeclareMethod("setCPPIncoherentScattering",
+                              &PhysicsList::ActivateCPPIncoherentScattering,
+                              "Activate Incoherent Scattering of Coherent Pair Production."); 
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

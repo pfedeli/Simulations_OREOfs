@@ -34,6 +34,8 @@
 
 /run/initialize
 
+/process/inactivate conv gamma     #deactivate standard pairprod to be used in combo with g4cpp MCS active
+
 /control/verbose 0
 /run/verbose 0                             #to see the Couples CutsVsRegion
 /tracking/verbose 0

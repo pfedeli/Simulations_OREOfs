@@ -59,7 +59,8 @@ public:
     void ActivateOCprocessesWithModCS();
     void ActivateOCprocessesWithFSmodel();
     void ActivateCoherentPairProduction();
-
+    void ActivateCPPIncoherentScattering();
+    
     void SetMatAxis4SFCorrections(G4int val) {
         fMatID = val;
         //G4cout << "Set SF corrections for Mat/Axis ID: " << fMatID << G4endl;
@@ -81,6 +82,8 @@ private:
     G4bool fCoherentPairProduction = false;
     G4double fCPPHighAngleLimit = 50 * mrad;
     G4double fCPPLowEnergyLimit = 1 * GeV;
+    G4bool fIncoherentScattering = false;
+    
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

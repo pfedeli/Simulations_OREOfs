@@ -43,6 +43,7 @@
 #include "G4UIExecutive.hh"
 
 #include "FTFP_BERT.hh"
+#include "G4EmParameters.hh"
 
 #include "Randomize.hh"
 #include <ctime>
@@ -50,6 +51,7 @@
 
 #include "G4ParticleTable.hh"
 #include "G4ParticleDefinition.hh"
+
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -99,6 +101,7 @@ int main(int argc,char** argv)
     G4int physVerb = 0;
     PhysicsList* physicsList = new PhysicsList(physVerb);
     runManager->SetUserInitialization(physicsList);
+    G4EmParameters::Instance()->SetGeneralProcessActive(false);
 
     //Set user action classes
     runManager->SetUserInitialization(new ActionInitialization());
