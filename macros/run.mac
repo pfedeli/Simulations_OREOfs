@@ -23,7 +23,7 @@
 
 #physics and run options
 
-/phys/setNoGammaConversionHighEnergyLimit 1 GeV
+/phys/setNoGammaConversionHighEnergyLimit 1 GeV  #deactivate standard pairprod below this value to be used in combo with g4cpp MCS active
 /phys/setCPPIncoherentScattering true
 #/phys/setCPPHighAngleLimit 30 mrad
 #/phys/setCPPLowEnergyLimit 1 GeV
@@ -35,8 +35,6 @@
 /run/setfilenamesave /data/pfedeli/OREOfs_data/caloreov2/sim2025/fs120gev_ax_c10gev_30mrad_ftfp_bert_12.root
 
 /run/initialize
-
-/process/inactivate conv gamma     #deactivate standard pairprod to be used in combo with g4cpp MCS active
 
 /control/verbose 0
 /run/verbose 0                             #to see the Couples CutsVsRegion
