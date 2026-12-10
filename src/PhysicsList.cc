@@ -57,6 +57,7 @@
 #include "G4EmStandardPhysics_option4.hh"
 
 //EM options
+#include "G4EmConfigurator.hh"
 #include "G4EmSaturation.hh"
 #include "G4LossTableManager.hh"
 #include "G4UAtomicDeexcitation.hh"
@@ -96,6 +97,9 @@
 #include "G4Region.hh"
 #include "G4FastSimulationPhysics.hh"
 #include "G4CoherentPairProductionPhysics.hh"
+
+//dummymodel for thresholds
+#include "G4DummyModel.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -147,6 +151,13 @@ void PhysicsList::ConstructProcess()
     //Set Default physics from a ModularPhysicsList (it includes transportation)
     fDefaultPhysicsList->ConstructProcess();
 
+    if (fDummyHighEnergyLimit > 0.){
+    G4EmConfigurator* conf = G4LossTableManager::Instance()->EmConfigurator();
+    conf->SetExtraEmModel("gamma", "conv", new G4DummyModel("NoConv"),
+                          "Crystal", 0.*GeV, fDummyHighEnergyLimit);
+    G4cout << "No interaction in Crystal region from 0 to " << fDummyHighEnergyLimit/GeV << " GeV" << G4endl;
+    }
+    
     //Coherent pair production: needs the G4ChannelingFastSimModel ("ChannelingModel")
     //in the region "Crystal", i.e. /crystal/setOCeffects true
     if (fCoherentPairProduction) {
@@ -285,7 +296,10 @@ void PhysicsList::DefineCommands()
 
     fMessenger->DeclareMethod("setCPPIncoherentScattering",
                               &PhysicsList::ActivateCPPIncoherentScattering,
-                              "Activate Incoherent Scattering of Coherent Pair Production."); 
+                              "Activate Incoherent Scattering of Coherent Pair Production.");
+
+    fMessenger->DeclarePropertyWithUnit("setNoGammaConversionHighEnergyLimit", "GeV", fDummyHighEnergyLimit,
+                                        "Set High Energy Limit for Dummy model for Standard Pair Production (default 0 GeV)."); 
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

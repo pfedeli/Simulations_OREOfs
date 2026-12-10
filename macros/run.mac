@@ -23,6 +23,7 @@
 
 #physics and run options
 
+/phys/setNoGammaConversionHighEnergyLimit 1 GeV
 /phys/setCPPIncoherentScattering true
 #/phys/setCPPHighAngleLimit 30 mrad
 #/phys/setCPPLowEnergyLimit 1 GeV
