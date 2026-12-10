@@ -83,7 +83,7 @@ private:
     G4double fCPPHighAngleLimit = 50 * mrad;
     G4double fCPPLowEnergyLimit = 1 * GeV;
     G4bool fIncoherentScattering = false;
-    G4double fDummyHighEnergyLimit = 0. * GeV;
+    G4double fDummyLowEnergyLimit = 0. * GeV;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

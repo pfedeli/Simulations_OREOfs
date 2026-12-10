@@ -151,11 +151,12 @@ void PhysicsList::ConstructProcess()
     //Set Default physics from a ModularPhysicsList (it includes transportation)
     fDefaultPhysicsList->ConstructProcess();
 
-    if (fDummyHighEnergyLimit > 0.){
+    if (fDummyLowEnergyLimit > 0.){
     G4EmConfigurator* conf = G4LossTableManager::Instance()->EmConfigurator();
     conf->SetExtraEmModel("gamma", "conv", new G4DummyModel("NoConv"),
-                          "Crystal", 0.*GeV, fDummyHighEnergyLimit);
-    G4cout << "No interaction in Crystal region from 0 to " << fDummyHighEnergyLimit/GeV << " GeV" << G4endl;
+                          "Crystal", fDummyLowEnergyLimit, 100.*TeV);
+   G4cout << "No standard gamma conversion in Crystal region above "
+           << fDummyLowEnergyLimit/GeV << " GeV" << G4endl;
     }
     
     //Coherent pair production: needs the G4ChannelingFastSimModel ("ChannelingModel")
@@ -298,8 +299,8 @@ void PhysicsList::DefineCommands()
                               &PhysicsList::ActivateCPPIncoherentScattering,
                               "Activate Incoherent Scattering of Coherent Pair Production.");
 
-    fMessenger->DeclarePropertyWithUnit("setNoGammaConversionHighEnergyLimit", "GeV", fDummyHighEnergyLimit,
-                                        "Set High Energy Limit for Dummy model for Standard Pair Production (default 0 GeV)."); 
+    fMessenger->DeclarePropertyWithUnit("setNoGammaConversionLowEnergyLimit", "GeV", fDummyLowEnergyLimit,
+                                        "Standard gamma conversion switched off in region Crystal above this energy (default 0 = not active).");
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

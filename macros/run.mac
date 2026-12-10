@@ -23,7 +23,7 @@
 
 #physics and run options
 
-/phys/setNoGammaConversionHighEnergyLimit 1 GeV  #deactivate standard pairprod below this value to be used in combo with g4cpp MCS active
+/phys/setNoGammaConversionLowEnergyLimit 1 GeV  #deactivate standard pairprod below this value to be used in combo with g4cpp MCS active
 /phys/setCPPIncoherentScattering true
 #/phys/setCPPHighAngleLimit 30 mrad
 #/phys/setCPPLowEnergyLimit 1 GeV
