@@ -11,11 +11,11 @@
 /crystal/setCrystalLattice <100>            #planes (e.g. (111)) or axes (e.g. <111>)
 /crystal/setCrystalAngleX 0.e-6             #rad (default 0.)
 /crystal/setCrystalAngleY 0.e-6             #rad (default 0.)
+
+
 /crystal/setOCeffects true
 /crystal/setChannelingDataPath ../potentialPath/
-
 #/crystal/setVirtualDetectorSize 40 40 0.001 cm
-
 
 /crystal/setFSLowEnergyLimit 10 GeV
 /crystal/setFSLindhardAngles 1.2
@@ -24,15 +24,15 @@
 #physics and run options
 
 /phys/setNoGammaConversionLowEnergyLimit 1 GeV  #deactivate standard pairprod below this value to be used in combo with g4cpp MCS active
-/phys/setCPPIncoherentScattering true
+/phys/setCPPIncoherentScattering
 #/phys/setCPPHighAngleLimit 30 mrad
-#/phys/setCPPLowEnergyLimit 1 GeV
+/phys/setCPPLowEnergyLimit 1 GeV
 /phys/setCoherentPairProduction
 /phys/setOCprocessesWithFSmodel  
 
 #/phys/setMatAxis4SFCorections 0
 #/phys/setOCprocessesWithModCS   
-/run/setfilenamesave /data/pfedeli/OREOfs_data/caloreov2/sim2025/fs120gev_ax_c10gev_30mrad_ftfp_bert_12.root
+/run/setfilenamesave /data/pfedeli/OREOfs_data/caloreov2/sim2025/fs120gev_ax_c10gev_30mrad_ftfp_bert_G4CPPMCS_c1gev_0.root
 
 /run/initialize
 
