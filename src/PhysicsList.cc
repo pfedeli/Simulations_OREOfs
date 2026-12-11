@@ -55,6 +55,7 @@
 //#include "G4EmPenelopePhysicsMI.hh"
 #include "G4EmLowEPPhysics.hh"
 #include "G4EmStandardPhysics_option4.hh"
+#include "G4PairProductionRelModel.hh"
 
 //EM options
 #include "G4EmConfigurator.hh"
@@ -155,8 +156,10 @@ void PhysicsList::ConstructProcess()
     G4EmConfigurator* conf = G4LossTableManager::Instance()->EmConfigurator();
     conf->SetExtraEmModel("gamma", "conv", new G4DummyModel("NoConv"),
                           "Crystal", fDummyLowEnergyLimit, 100.*TeV);
-   G4cout << "No standard gamma conversion in Crystal region above "
-           << fDummyLowEnergyLimit/GeV << " GeV" << G4endl;
+    conf->SetExtraEmModel("gamma", "conv", new G4PairProductionRelModel(),
+                          "Crystal", 0., fDummyLowEnergyLimit);
+    G4cout << "conv in Crystal: standard below " << fDummyLowEnergyLimit/GeV
+           << " GeV, off above" << G4endl;
     }
     
     //Coherent pair production: needs the G4ChannelingFastSimModel ("ChannelingModel")

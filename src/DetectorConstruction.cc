@@ -27,6 +27,7 @@
 #include "G4PSDoseDeposit.hh"
 #include "G4PSEnergyDeposit.hh"
 #include "G4SDParticleFilter.hh"
+#include "G4ProductionCuts.hh"
 
 #include "G4UniformMagField.hh"
 #include "G4FieldManager.hh"
@@ -111,7 +112,10 @@ G4VPhysicalVolume *DetectorConstruction::Construct()
         
     // Crystal region (necessary for the FastSim model)
     fCrystalRegion = new G4Region("Crystal");
-    
+    auto* crystalCuts = new G4ProductionCuts();
+    crystalCuts->SetProductionCut(0.1*mm);       
+    fCrystalRegion->SetProductionCuts(crystalCuts);
+ 
     //Select crystal material
     if (fCrystalMaterialStr == "PWO") {
         fCrystalMaterial = PWO;
